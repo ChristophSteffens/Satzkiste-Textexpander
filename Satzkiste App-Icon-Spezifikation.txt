@@ -1,0 +1,384 @@
+# Satzkiste App-Icon-Spezifikation
+
+**Version 1.0 · Stand Dezember 2026**
+Gilt für alle Windows-Programme der Satzkiste (satzkiste.de).
+
+---
+
+## 0. Anweisung an den Coding-Agenten (zuerst lesen)
+
+Dieses Dokument ist die **verbindliche Quelle** für das App-Icon eines Satzkiste-Programms. Wenn du ein Icon erzeugen sollst:
+
+1. Lies dieses Dokument **vollständig**.
+2. Ermittle aus dem Projekt (README, Code, Aufgabenbeschreibung), **was die App tut**.
+3. Arbeite die Schritte in **Abschnitt 7 (Ablauf)** der Reihe nach ab.
+4. Erzeuge die Dateien aus **Abschnitt 8 (Ausgabe)**.
+5. Prüfe das Ergebnis gegen **Abschnitt 9 (Prüfliste)**. Erst wenn alle Punkte erfüllt sind, ist das Icon fertig.
+
+Weiche **nicht** von Maßen, Farben, Cursor-Geometrie oder Vorlage ab. Frei gestaltet wird **nur das Piktogramm** (Abschnitt 5). Gibt es Unklarheiten zur Funktion der App, frage den Menschen, statt zu raten.
+
+**Kurzform für einen Prompt in einem neuen Projekt:**
+> Erzeuge das App-Icon nach `SATZKISTE-ICON-SPEC.md`. Die App: _[ein Satz, was sie tut]_.
+
+---
+
+## 1. Idee in einem Satz
+
+> **Viele Werkzeuge, eine Handschrift:** Jede App hat ein eigenes Werkzeug-Piktogramm. Kachel, Farbsystem, Linienstil und der Satzkiste-Cursor sind bei allen Apps gleich.
+
+Herleitung von satzkiste.de:
+- Die Website kennzeichnet ihre Leistungsbereiche mit **kleinen, abgerundeten Farbkacheln** und **feinen schwarzen Werkzeug-Symbolen** darin (Fadenkreuz, Textcursor, Beschnitt, Notizzettel, Schere).
+- Die Wortmarke „Satzkiste“ hat einen **Mauszeiger** am unteren Rand des „S“.
+- Der Grundton ist reduziert: Weiß, Schwarz, feine Linien, viel Luft und fünf kräftige, helle Akzentfarben.
+
+## 2. Die drei Bausteine
+
+| # | Baustein | Rolle | Variabel? |
+|---|---|---|---|
+| 1 | **Kachel**: abgerundetes Quadrat im Vollton | Familienzugehörigkeit + Leistungsbereich | nur die Farbe (aus 5 festen) |
+| 2 | **Piktogramm**: schwarze Monolinie | Individualität: sagt, was die App tut | **ja: frei nach Abschnitt 5** |
+| 3 | **Satzkiste-Cursor**: Zeiger aus der Wortmarke | Absender, „die optische Klammer“ | nein, Form und Position fest |
+
+Bedeutung: Der Satzkiste-Cursor „fasst das Werkzeug an“, also *Satzkiste bedient das Werkzeug für dich.*
+
+---
+
+## 3. Geometrie (verbindlich)
+
+Alle Werte beziehen sich auf eine Zeichenfläche von **256 × 256** Einheiten (`viewBox="0 0 256 256"`).
+
+| Element | Wert |
+|---|---|
+| Zeichenfläche | 256 × 256 |
+| Kachel | `x=8 y=8 width=240 height=240`, Eckradius `rx=56` (≈ 23 %) |
+| Rand um die Kachel | 8 (transparent) |
+| Piktogramm-Fläche | Quadrat 56 … 200 auf beiden Achsen (144 × 144) |
+| Kreis für runde Piktogramme | Mittelpunkt 128/128, Radius 80 |
+| Cursor-Zone | x 160 … 216, y 152 … 222 (für den Cursor reserviert, siehe 3.1) |
+| Raster für Koordinaten | Vielfache von **4** (Ausnahme: Kreise, Bögen) |
+| Linienstärke Piktogramm | **10** (Größen ≥ 32 px) · **16** (Größen < 32 px) |
+| Linienenden / -ecken | `round` / `round` |
+| Linienfarbe | `#000000` |
+
+### 3.1 Cursor-Zone
+
+- Der Hauptteil des Piktogramms liegt **außerhalb** der Cursor-Zone.
+- Linien **dürfen** in die Zone ragen. Der Cursor wird mit einem Rand in Kachelfarbe freigestellt und liegt immer **obenauf**.
+- Das Piktogramm soll optisch zentriert wirken, **nicht** zur Seite ausweichen. Eine leichte Überschneidung mit dem Cursor ist gewollt („anfassen“).
+
+### 3.2 Satzkiste-Cursor (exakte Geometrie, nie verändern)
+
+Original-Pfad aus der Wortmarke:
+
+```
+M12.521 43.542l.015-16.822c0-.185.116-.354.29-.423a.477.477 0 0 1 .511.1L25.923 38.7a.45.45 0 0 1 0 .647.473.473 0 0 1-.352.133l-7.419-.32-4.83 4.705a.478.478 0 0 1-.512.099.46.46 0 0 1-.29-.423z
+```
+
+Platzierung: `transform="translate(166 158) scale(3.2) translate(-12.52 -26.3)"`
+→ Spitze bei (166 / 158), Größe ca. 43 × 55.
+
+Freistellung: Der Pfad wird zweimal gezeichnet. Zuerst mit `fill` und `stroke` in **Kachelfarbe**, `stroke-width="3.4"` (in Cursor-Einheiten, also ca. 11 px auf 256), `stroke-linejoin="round"`. Darüber derselbe Pfad mit `fill="#000"`.
+
+---
+
+## 4. Farbsystem (verbindlich)
+
+Nur diese fünf Kachelfarben. Sie entsprechen den CSS-Variablen der Website.
+
+| Leistungsbereich | Farbe | Hex | Website-Token | Wofür |
+|---|---|---|---|---|
+| **Beratung** | Hellblau | `#95D3FD` | `--sk-lightblue` | Support, Kommunikation, Hilfe, Analyse, Wissen abfragen, Ticket, Kontakt |
+| **Umsetzung** | Grün | `#94E42A` | `--sk-green` | Etwas herstellen: Satz, Templates, Layout, Hotfolder, Export, Konvertierung, Produktion |
+| **Optimierung** | Gelb | `#F9F400` | `--sk-yellow` | Etwas verbessern/prüfen: Daten bereinigen, Textabgleich, Korrektur, Testing, Preflight, Prozesse |
+| **Schulung** | Rosa | `#FFA8E2` | `--sk-pink` | Lernen: Tutorials, Hilfe-Viewer, Doku, Übungen, Spickzettel |
+| **Tools** | Orange | `#FF8B00` | `--sk-orange` | Eigenständige Helfer/Utilities: Skripte, Plug-ins, Konverter-Utilities, PDF-Werkzeuge, Barrierefreiheit |
+
+Neutrale Farben (nur für Dokumentation, Tray-Varianten, UI): `#000000`, `#FFFFFF`, `#353535`, `#666666`, `#B9B9B9`, `#F0F0F0`.
+
+### 4.1 Entscheidungsregel für die Farbe
+
+1. Hauptzweck der App in **einem Verb** benennen (herstellen / verbessern / beraten / lernen / Hilfsmittel).
+2. Verb → Leistungsbereich laut Tabelle → Farbe.
+3. Passen zwei Bereiche: Es zählt **der Nutzen für die Anwenderin**, nicht die Technik. Beispiel: „prüft PDFs auf Barrierefreiheit“ → *verbessern/prüfen* → **Optimierung (Gelb)**. Ist es ausdrücklich ein kleines Einzel-Utility aus der „Von uns für euch“-Reihe → **Tools (Orange)**.
+4. Im Zweifel: **Tools (Orange)**, und die Annahme im Ergebnis nennen.
+
+Verbote: keine weiteren Farben, keine Verläufe, keine Transparenz in der Kachel, keine Tönungen.
+
+---
+
+## 5. Piktogramm (der individuelle Teil)
+
+### 5.1 Stilregeln
+
+- ** Das Symbol** darf nicht zu Kleinteilig sein sondern muss auch als kleines Icon noch erkennbar sein
+- **Eine Idee pro Icon.** Ein Gegenstand oder eine Handlung, höchstens ein ergänzendes Detail (z. B. Dokument **+** Häkchen).
+- **Gegenständlich, aus dem Publishing-Alltag:** Dokument, Seite, Ordner, Rahmen, Raster, Textzeile, Stift, Schere, Lupe, Fadenkreuz, Lineal, Pfeil, Zahnrad, Sprechblase, Bildschirm, Kiste …
+- **Nur Kontur**, schwarze Monolinie in der Stärke aus Abschnitt 3. Gefüllte Flächen nur für **kleine Details** ≤ 24 × 24 (z. B. Anfasser-Quadrate, Punkte).
+- **Geometrisch:** Geraden, rechte Winkel, 45°-Schrägen, Kreise und Kreisbögen. Keine Freihandkurven, keine Perspektive, kein 3D.
+- **Mindestabstand** zwischen parallelen Linien: 14 Einheiten (bleibt bei 32 px lesbar).
+- **Höchstens ca. 8 Pfadsegmente**: Je einfacher, desto besser bei 16 px.
+- **Keine Schrift**, keine Buchstaben, keine Ziffern, keine Abkürzungen (auch nicht „PDF“).
+- **Nicht** das Satzkiste-Logo, die Wortmarke oder einen zweiten Cursor ins Piktogramm setzen.
+- Anfasser (kleine Quadrate an Ecken) sind ein **erlaubtes Satzkiste-Motiv** (Bezug: InDesign-Auswahlrahmen, auch auf der Website als Linien-Enden). Darstellung: Quadrat 24 × 24, Füllung `#FFFFFF`, Kontur `#000` Stärke 8.
+
+### 5.2 Ableitung der Metapher (Vorgehen)
+
+1. Funktion der App in einem Satz.
+2. Daraus das **Objekt** (womit wird gearbeitet?) und die **Handlung** (was passiert damit?).
+3. Objekt zeichnen; Handlung höchstens als **ein** kleines Zusatzzeichen (Häkchen, Pfeil, Plus, Kreislauf, Blitz) ergänzen.
+4. Prüfen: Lässt sich das Icon von den bestehenden Satzkiste-Icons unterscheiden (Abschnitt 5.4)? Wenn nicht, anderes Objekt wählen.
+
+### 5.3 Metaphern-Bibliothek (Startpunkte, nicht Pflicht)
+
+| Funktion | Objekt + Zusatz |
+|---|---|
+| Hotfolder / automatische Verarbeitung | Ordner + Pfeil hinein |
+| Templates / Vorlagen | Rahmen mit Spaltenteilung + Anfasser |
+| PDF-Prüfung / Preflight | Dokument mit Eselsohr + Häkchen |
+| Barrierefreiheit | Dokument + kleiner Kreis-Mensch (nur Kopf + Arme als Linien) |
+| Skripte / Automatisierung | spitze Klammern `< / >` |
+| Textvergleich / Abgleich | zwei Seiten nebeneinander mit Textzeilen |
+| Korrektur / Lektorat | Stift schräg + Unterstrich |
+| Datenbereinigung | Tabelle (Raster 3 × 3) + Pfeil |
+| Export / Konvertierung | zwei Seiten + Pfeil von links nach rechts |
+| Schulung / Tutorial | Bildschirm + Play-Dreieck |
+| Support / Ticket | Sprechblase mit zwei Textzeilen |
+| Bilder / Assets | Rahmen + Berg-Linie + Kreis (Sonne) |
+| Suche / Recherche | Lupe |
+| Einstellungen / Konfiguration | Schieberegler (zwei Linien mit Kreisen) |
+| Barcode / ISBN | senkrechte Striche unterschiedlicher Länge (ohne Ziffern) |
+| Farbe / Farbmanagement | drei überlappende Kreise (nur Kontur) |
+| Schriften / Fonts | großes Kapitälchen-ähnliches „Anführungszeichen“-Paar, **kein** Buchstabe |
+
+### 5.4 Register vergebener Piktogramme
+
+Neue Apps müssen sich von diesen unterscheiden. Neue Einträge hier anhängen.
+
+| App (Arbeitstitel) | Bereich | Piktogramm |
+|---|---|---|
+| _(noch leer: erste App trägt sich hier ein)_ | | |
+
+---
+
+## 6. Größenstufen und Varianten
+
+| Variante | Größen | Kachel | Piktogramm-Linie | Cursor |
+|---|---|---|---|---|
+| **Standard** | 256, 64, 48, 40, 32 | ja | 10 | **ja** |
+| **Klein** | 24, 20, 16 | ja | 16 | **nein** |
+| **Tray / Benachrichtigung** (einfarbig) | 16, 20, 24, 32 | **nein** | 16 (≤ 24 px), 10 (32 px) | nein |
+
+- Tray dunkel: Linie `#FFFFFF` auf transparent (für dunkle Taskleiste).
+- Tray hell: Linie `#000000` auf transparent.
+- Unter 32 px verschwindet der Cursor. Kachel, Farbe und Linie tragen dann allein die Marke.
+- Hintergrund außerhalb der Kachel ist immer **transparent**.
+
+---
+
+## 7. Ablauf für den Agenten
+
+1. **Funktion bestimmen** (ein Satz) und **Farbe** nach 4.1 festlegen.
+2. **Metapher** nach 5.2 festlegen; mit 5.3 und 5.4 abgleichen.
+3. **Piktogramm-Pfad(e)** im 256er-Raster schreiben (Koordinaten in 4er-Schritten, innerhalb 56 … 200).
+4. **Vorlage aus 7.1 füllen**: `{{FARBE}}` und `{{PIKTOGRAMM}}` ersetzen → `icon.svg`.
+5. **Kleine Variante** aus 7.2 mit denselben Pfaden → `icon-small.svg`.
+6. **Tray-Varianten** aus 7.3 → `tray-dark.svg`, `tray-light.svg`.
+7. **Export** mit dem Skript aus 7.4 → PNGs + `app.ico`.
+8. **Sichtprüfung:** 256-px- und 16-px-PNG ansehen (Bild öffnen bzw. rendern), dann **Prüfliste 9** abarbeiten.
+9. **Register 5.4 ergänzen** (oder dem Menschen die Zeile zum Eintragen nennen).
+
+### 7.1 SVG-Vorlage Standard (`icon.svg`)
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- 1 Kachel -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="{{FARBE}}"/>
+  <!-- 2 Piktogramm: nur Kontur, Klasse beibehalten -->
+  <g fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    {{PIKTOGRAMM}}
+  </g>
+  <!-- 3 Satzkiste-Cursor: NICHT verändern, nur {{FARBE}} ersetzen -->
+  <g transform="translate(166 158) scale(3.2) translate(-12.52 -26.3)">
+    <path fill="{{FARBE}}" stroke="{{FARBE}}" stroke-width="3.4" stroke-linejoin="round" d="M12.521 43.542l.015-16.822c0-.185.116-.354.29-.423a.477.477 0 0 1 .511.1L25.923 38.7a.45.45 0 0 1 0 .647.473.473 0 0 1-.352.133l-7.419-.32-4.83 4.705a.478.478 0 0 1-.512.099.46.46 0 0 1-.29-.423z"/>
+    <path fill="#000" d="M12.521 43.542l.015-16.822c0-.185.116-.354.29-.423a.477.477 0 0 1 .511.1L25.923 38.7a.45.45 0 0 1 0 .647.473.473 0 0 1-.352.133l-7.419-.32-4.83 4.705a.478.478 0 0 1-.512.099.46.46 0 0 1-.29-.423z"/>
+  </g>
+</svg>
+```
+
+Gefüllte Kleindetails (z. B. Anfasser) stehen **nach** der `<g>`-Gruppe des Piktogramms und **vor** dem Cursor, mit eigenen Attributen.
+
+### 7.2 SVG-Vorlage Klein (`icon-small.svg`, für 16–24 px)
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="{{FARBE}}"/>
+  <g fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    {{PIKTOGRAMM}}
+  </g>
+</svg>
+```
+
+Bei Bedarf darf das Piktogramm der kleinen Variante **vereinfacht** werden (Details weglassen, Linien zusammenlegen), aber nicht neu erfunden.
+
+### 7.3 SVG-Vorlage Tray (`tray-dark.svg` / `tray-light.svg`)
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <g fill="none" stroke="{{TINTE}}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    {{PIKTOGRAMM}}
+  </g>
+</svg>
+```
+
+`{{TINTE}}` = `#FFFFFF` (tray-dark, für dunkle Taskleiste) bzw. `#000000` (tray-light).
+
+### 7.4 Export-Skript (Python, getestet mit Pillow 13 und CairoSVG)
+
+Voraussetzung: `pip install pillow cairosvg`
+
+> **Windows-Hinweis:** CairoSVG braucht unter Windows die Cairo-Bibliothek (z. B. über das GTK-Runtime-Paket oder MSYS2). Ist sie nicht verfügbar, ersetze nur die Funktion `render()`: SVG mit Inkscape (`inkscape icon.svg -w PX -o out.png`) oder einem Headless-Browser (Playwright/Chromium) in genau der Zielgröße rendern. Wichtig ist nur, dass **jede Größe einzeln** gerendert wird und 16–24 px aus `icon-small.svg` kommen. Der ICO-Teil mit Pillow bleibt gleich.
+
+```python
+# export_icons.py: erzeugt PNGs und eine Windows-ICO aus den Satzkiste-SVGs
+from io import BytesIO
+from pathlib import Path
+import cairosvg
+from PIL import Image
+
+SRC = Path("icon-src")      # enthält icon.svg, icon-small.svg, tray-dark.svg, tray-light.svg
+OUT = Path("icon-build")
+OUT.mkdir(exist_ok=True)
+
+STANDARD = [256, 64, 48, 40, 32]   # mit Cursor
+SMALL = [24, 20, 16]                # ohne Cursor, kräftige Linie
+
+def render(svg: Path, px: int) -> Image.Image:
+    png = cairosvg.svg2png(url=str(svg), output_width=px, output_height=px)
+    return Image.open(BytesIO(png)).convert("RGBA")
+
+frames = {}
+for px in STANDARD:
+    frames[px] = render(SRC / "icon.svg", px)
+for px in SMALL:
+    frames[px] = render(SRC / "icon-small.svg", px)
+
+for px, im in frames.items():
+    im.save(OUT / f"icon-{px}.png")
+
+# ICO: jede Größe als eigener, gezielt gerenderter Frame
+order = sorted(frames, reverse=True)
+largest = frames[order[0]]
+largest.save(
+    OUT / "app.ico",
+    format="ICO",
+    sizes=[(p, p) for p in order],
+    append_images=[frames[p] for p in order[1:]],
+)
+
+for name in ("tray-dark", "tray-light"):
+    svg = SRC / f"{name}.svg"
+    if svg.exists():
+        tray = {p: render(svg, p) for p in (32, 24, 20, 16)}
+        tray[32].save(OUT / f"{name}.ico", format="ICO",
+                      sizes=[(p, p) for p in tray],
+                      append_images=[tray[p] for p in (24, 20, 16)])
+
+print("fertig:", sorted(p.name for p in OUT.iterdir()))
+```
+
+### 7.5 Einbindung je Framework (Hinweise)
+
+| Framework | Wo das Icon hin muss |
+|---|---|
+| .NET WinForms / WPF | `app.ico` ins Projekt, in der `.csproj`: `<ApplicationIcon>app.ico</ApplicationIcon>`; Fenster-Icon ebenfalls `app.ico` |
+| WinUI 3 / MSIX | zusätzlich PNG-Kacheln aus `icon.svg` rendern (z. B. 44, 150, 310 px mit Rand) laut Manifest; Inhalt = Standard-Icon |
+| Electron | `app.ico` für Windows (`build.win.icon` bei electron-builder), `icon-256.png` als Fenster-Icon |
+| Tauri | `app.ico` + PNGs in `src-tauri/icons/`, in `tauri.conf.json` eintragen |
+| Python (PyInstaller) | `pyinstaller --icon app.ico …` |
+| Tray (alle) | `tray-dark.ico` bzw. `tray-light.ico` je nach Windows-Design wählen |
+
+---
+
+## 8. Ausgabe (Dateien, die ein Projekt am Ende hat)
+
+```
+icon-src/
+  icon.svg          Standard (≥ 32 px, mit Cursor)
+  icon-small.svg    Klein (< 32 px, ohne Cursor)
+  tray-dark.svg     optional, wenn die App ein Tray-Symbol hat
+  tray-light.svg    optional
+icon-build/
+  app.ico           16, 20, 24, 32, 40, 48, 64, 256
+  icon-256.png … icon-16.png
+  tray-dark.ico / tray-light.ico (optional)
+```
+
+Dazu im Ergebnis an den Menschen: **Farbe + Begründung**, **Metapher in einem Satz**, **neue Zeile für Register 5.4**.
+
+---
+
+## 9. Prüfliste (alle Punkte müssen erfüllt sein)
+
+**Vorlage & Geometrie**
+- [ ] `viewBox="0 0 256 256"`, Kachel exakt `x=8 y=8 240×240 rx=56`
+- [ ] Kachelfarbe ist genau einer der fünf Hex-Werte aus Abschnitt 4
+- [ ] Cursor-Pfad, Transform und Freistellung unverändert aus 7.1; Freistellung in **derselben** Kachelfarbe
+- [ ] Cursor liegt als letztes Element obenauf
+- [ ] Außerhalb der Kachel transparent
+
+**Piktogramm**
+- [ ] Nur `#000`, `fill="none"`, Linie 10 (Standard) bzw. 16 (Klein/Tray), runde Enden und Ecken
+- [ ] Liegt innerhalb 56 … 200; Hauptmasse außerhalb der Cursor-Zone
+- [ ] Eine Idee, höchstens ein Zusatzzeichen, höchstens ca. 8 Segmente
+- [ ] Keine Schrift, Buchstaben, Ziffern, Logos, Verläufe, Schatten, Perspektive
+- [ ] Bei 16 px noch als Form erkennbar (PNG ansehen!)
+- [ ] Unterscheidet sich von allen Einträgen in 5.4
+
+**Export**
+- [ ] `app.ico` enthält 16, 20, 24, 32, 40, 48, 64, 256
+- [ ] 16–24 px stammen aus `icon-small.svg` (ohne Cursor)
+- [ ] App-Fenster, Taskleiste und Installer verwenden `app.ico`
+
+---
+
+## 10. Beispiel (vollständig)
+
+**App:** „Hotfolder-Wächter“: verarbeitet automatisch Dateien, die in einen Ordner gelegt werden.
+**Farbe:** herstellen/produzieren → Umsetzung → `#94E42A`.
+**Metapher:** Ordner (Objekt) + Pfeil hinein (Handlung).
+
+`icon.svg`:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#94E42A"/>
+  <g fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 84h46l14 16h76v92H60z"/>
+    <path d="M128 120v44M108 146l20 20 20-20"/>
+  </g>
+  <g transform="translate(166 158) scale(3.2) translate(-12.52 -26.3)">
+    <path fill="#94E42A" stroke="#94E42A" stroke-width="3.4" stroke-linejoin="round" d="M12.521 43.542l.015-16.822c0-.185.116-.354.29-.423a.477.477 0 0 1 .511.1L25.923 38.7a.45.45 0 0 1 0 .647.473.473 0 0 1-.352.133l-7.419-.32-4.83 4.705a.478.478 0 0 1-.512.099.46.46 0 0 1-.29-.423z"/>
+    <path fill="#000" d="M12.521 43.542l.015-16.822c0-.185.116-.354.29-.423a.477.477 0 0 1 .511.1L25.923 38.7a.45.45 0 0 1 0 .647.473.473 0 0 1-.352.133l-7.419-.32-4.83 4.705a.478.478 0 0 1-.512.099.46.46 0 0 1-.29-.423z"/>
+  </g>
+</svg>
+```
+
+**Zweites Beispiel, nur Piktogramm** (Vorlagen-App, Umsetzung, `#94E42A`, mit Anfassern):
+
+```svg
+<g fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M72 72h112v112H72z"/>
+  <path d="M128 72v112M72 116h56"/>
+</g>
+<rect x="60" y="60" width="24" height="24" fill="#fff" stroke="#000" stroke-width="8"/>
+<rect x="172" y="60" width="24" height="24" fill="#fff" stroke="#000" stroke-width="8"/>
+<rect x="60" y="172" width="24" height="24" fill="#fff" stroke="#000" stroke-width="8"/>
+```
+
+---
+
+## 11. Pflege
+
+- Änderungen an Geometrie, Farben oder Cursor nur mit neuer **Versionsnummer** (Kopfzeile) und Hinweis, welche Apps nachgezogen werden müssen.
+- Register 5.4 ist das Gedächtnis der Familie: Jede neue App trägt sich ein.
+- Quelle der Markenwerte: satzkiste.de (CSS-Variablen `--sk-*`, Wortmarke als SVG im Seitenkopf).
